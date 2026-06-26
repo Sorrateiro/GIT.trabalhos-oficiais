@@ -26,24 +26,28 @@
         display: block;
     }
 }
-div{
-    display: ;
+.frases {
+    /* Desktop / default: use velho_sorrindo002 */
+    padding: 300px 60px;
+    width: 100%;
+    margin: 0 auto;
+    background-image: url('../imagens/velho_sorrindo002.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
-.frases{
-       padding:300px 60px;
-       width: 100%;
+
+/* Mobile: use velho_sorrindo (smaller/mobile-optimized image) */
+@media screen and (min-width: 601px) {
+    .frases {
+        padding: 150px 20px;
         background-image: url('../imagens/velho_sorrindo.png');
-        /* Faz a imagem cobrir todo o fundo sem esticar desproporcionalmente */
-        background-size: cover;
-  
-        /* Evita que a imagem se repita */
         background-repeat: no-repeat;
-        
-        /* Centraliza a imagem */
+        background-size: cover;
         background-position: center;
-        
-        /* Mantém a imagem fixa ao rolar a página (opcional) */
         background-attachment: fixed;
+    }
 }
 .frases p {
     background-color: #ffffff3a;
