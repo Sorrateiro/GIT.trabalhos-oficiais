@@ -36,7 +36,7 @@ body {
 /* Cabeçalho com cor diferente */
 header {
     width: 100%;
-    background-image: linear-gradient(to bottom, #2a4365, #11233d);
+    background-image: linear-gradient(135deg, #101820 0%, #172b46 55%, #0b1320 100%);
     color: #fff;
     text-align: center;
     padding: 20px 0;
@@ -48,7 +48,41 @@ header .titulo {
     margin-bottom: 8px;
     text-shadow: 2px 2px 7px rgba(0, 0, 0, 0.849);
     color: rgba(247, 179, 7, 0.925);
-    
+    perspective: 700px;
+}
+header .titulo span {
+    display: inline-block;
+    transform-origin: center bottom;
+    animation: title-letter-build 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+header .titulo span:nth-child(1) { animation-delay: 250ms; }
+header .titulo span:nth-child(2) { animation-delay: 360ms; }
+header .titulo span:nth-child(3) { animation-delay: 470ms; }
+header .titulo span:nth-child(4) { animation-delay: 580ms; }
+header .titulo span:nth-child(5) { animation-delay: 690ms; }
+header .titulo span:nth-child(6) { animation-delay: 800ms; }
+header .titulo span:nth-child(7) { animation-delay: 910ms; }
+header .titulo span:nth-child(8) { animation-delay: 1020ms; }
+header .titulo span:nth-child(9) { animation-delay: 1130ms; }
+@keyframes title-letter-build {
+    from {
+        opacity: 0;
+        filter: blur(8px);
+        text-shadow: 0 0 24px rgba(247, 179, 7, 0.95);
+        transform: translateX(-0.65em) translateY(0.22em) scale(0.55);
+    }
+    70% {
+        opacity: 1;
+        filter: blur(0);
+        text-shadow: 0 0 12px rgba(247, 179, 7, 0.55);
+        transform: translateX(0.04em) translateY(-0.05em) scale(1.06);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+        text-shadow: 2px 2px 7px rgba(0, 0, 0, 0.849);
+        transform: translate(0) scale(1);
+    }
 }
 header h2 {
     font-size: 1.5rem;
@@ -77,16 +111,17 @@ header nav ul li {
     margin: 0 15px;
     padding: 3px 10px   !important;
     border-radius: 4px;
-    transition: background-color 0.3s;
+    transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
 header nav ul li a {
     color: #fff;
     text-decoration: none;
     font-weight: 600;
 }
-#menu ul :hover {
+#menu ul li:hover {
     background-color: #266ac9;
-    translate: -2px -2px;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
 }
 #menu ul li a:hover {
     text-decoration: underline;
@@ -105,6 +140,11 @@ section {
     background-color: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 250ms ease, box-shadow 250ms ease;
+}
+section:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
 }
 section ul li {
     padding: 8px 12px;
@@ -113,10 +153,12 @@ section ul li {
     margin-bottom: 8px;
     list-style: none;
     cursor: pointer;
+    transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 section ul li:hover {
     background-color: #cbd5e0; /* cinza médio */
-    translate: 2px 2px;
+    transform: translateX(4px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.12);
 }
 section ul p {
     padding: 8px 12px;
@@ -319,25 +361,31 @@ blockquote footer a:hover {
     bottom: 30px;
     background: #25D366;
     color: #fff;
-    padding: 12px 12px;
-    border-radius: 50% ;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    border-radius: 50%;
     box-shadow: 0 2px 8px rgba(0,0,0,0.15);
     font-size: 18px;
     font-weight: bold;
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex: 0 0 58px;
     z-index: 9999;
     text-decoration: none;
+    transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 .whatsapp-fixed img {
     width: 30px;
     height: 30px;
-    margin-right: 10px;
-    margin-right: 0;
+    margin: 0;
 }
 .whatsapp-fixed:hover {
     background: #1DA851;
     text-decoration: none;
+    transform: scale(1.08);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.25);
 }
 
 .material-symbols-outlined {
@@ -354,7 +402,44 @@ blockquote footer a:hover {
 }
 #Hamburguer {
     display: block;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    line-height: 1;
 }
 #menu {
     display: none;
+}
+#menu.is-open {
+    display: block;
+}
+#menu a:focus-visible,
+#Hamburguer:focus-visible,
+.whatsapp-fixed:focus-visible {
+    outline: 3px solid #f7b307;
+    outline-offset: 4px;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease, transform 600ms ease;
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
